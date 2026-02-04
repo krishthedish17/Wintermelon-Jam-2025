@@ -1,0 +1,85 @@
+[gd_scene load_steps=12 format=3 uid="uid://w3dnibqflmo6"]
+
+[ext_resource type="Script" uid="uid://0t32s5m5ieg3" path="res://Gameplay/Objects/mask_pedestal.gd" id="1_eh3oq"]
+[ext_resource type="Texture2D" uid="uid://bytsn4uujmim4" path="res://Art/king mask.png" id="2_owqo6"]
+[ext_resource type="Texture2D" uid="uid://d12wyh86uu3a2" path="res://Art/entertainer mask.png" id="3_kfimo"]
+[ext_resource type="Texture2D" uid="uid://dp8ecy7p77ayx" path="res://Art/servant mask.png" id="4_rb0cq"]
+[ext_resource type="Texture2D" uid="uid://bfrfc51pc0km8" path="res://Art/mask holder.png" id="5_hl5ki"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ovac"]
+atlas = ExtResource("2_owqo6")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5wwy"]
+atlas = ExtResource("3_kfimo")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owqo6"]
+atlas = ExtResource("2_owqo6")
+region = Rect2(18, 0, 6, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0mmvh"]
+atlas = ExtResource("4_rb0cq")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rb0cq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ovac")
+}],
+"loop": true,
+"name": &"authority",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5wwy")
+}],
+"loop": true,
+"name": &"entertainer",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owqo6")
+}],
+"loop": true,
+"name": &"none",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0mmvh")
+}],
+"loop": true,
+"name": &"servant",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hl5ki"]
+size = Vector2(68, 68)
+
+[node name="Mask pedestal" type="Node2D"]
+script = ExtResource("1_eh3oq")
+
+[node name="sprite" type="AnimatedSprite2D" parent="."]
+z_index = -1
+position = Vector2(0, -17)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_rb0cq")
+animation = &"none"
+
+[node name="detector" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detector"]
+shape = SubResource("RectangleShape2D_hl5ki")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(0, -3)
+scale = Vector2(3.1, 3.1)
+texture = ExtResource("5_hl5ki")
+
+[connection signal="area_entered" from="detector" to="." method="_on_area_entered"]
+[connection signal="area_exited" from="detector" to="." method="_on_detector_area_exited"]

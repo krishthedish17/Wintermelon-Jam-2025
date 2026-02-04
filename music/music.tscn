@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://rmvxbwktmqq3"]
+
+[ext_resource type="AudioStream" uid="uid://c33pfe8gyabip" path="res://music/mask.wav" id="1_luf1b"]
+
+[node name="music" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_luf1b")
+autoplay = true
+bus = &"Music"

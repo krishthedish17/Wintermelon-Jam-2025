@@ -1,0 +1,101 @@
+[gd_scene load_steps=14 format=3 uid="uid://ccmfxh3rfwwmd"]
+
+[ext_resource type="Script" uid="uid://k38obje6e8cn" path="res://Gameplay/NPCs/npc.gd" id="1_2vcxv"]
+[ext_resource type="Texture2D" uid="uid://kdrlfbpaxtp8" path="res://Art/thief-Sheet.png" id="2_fxsc5"]
+[ext_resource type="Texture2D" uid="uid://dp8ecy7p77ayx" path="res://Art/servant mask.png" id="3_1u84s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2vcxv"]
+size = Vector2(68, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6mgos"]
+atlas = ExtResource("2_fxsc5")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oljae"]
+atlas = ExtResource("2_fxsc5")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxsc5"]
+atlas = ExtResource("2_fxsc5")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1u84s"]
+atlas = ExtResource("2_fxsc5")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_myv14"]
+atlas = ExtResource("2_fxsc5")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ot6w"]
+atlas = ExtResource("2_fxsc5")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gndrv"]
+atlas = ExtResource("2_fxsc5")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1u84s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6mgos")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oljae")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fxsc5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1u84s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_myv14")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ot6w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gndrv")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fxsc5"]
+size = Vector2(261, 199)
+
+[node name="npc" type="Node2D" groups=["npc"]]
+script = ExtResource("1_2vcxv")
+
+[node name="body" type="CharacterBody2D" parent="." groups=["npc"]]
+
+[node name="hitbox" type="CollisionShape2D" parent="body" groups=["npc"]]
+position = Vector2(1, 0.5)
+shape = SubResource("RectangleShape2D_2vcxv")
+
+[node name="sprite" type="AnimatedSprite2D" parent="body" groups=["npc"]]
+z_index = -1
+scale = Vector2(4, 4.00667)
+sprite_frames = SubResource("SpriteFrames_1u84s")
+animation = &"walk"
+
+[node name="Sprite2D" type="Sprite2D" parent="body/sprite"]
+position = Vector2(0, -2.995)
+texture = ExtResource("3_1u84s")
+
+[node name="mask_detector" type="Area2D" parent="body" groups=["npc"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="body/mask_detector"]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_fxsc5")
+
+[connection signal="area_entered" from="body/mask_detector" to="." method="_on_mask_detected"]
+[connection signal="area_exited" from="body/mask_detector" to="." method="_on_mask_left"]

@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://cfa2itdfcvydk"]
+
+[ext_resource type="Script" uid="uid://cdc6itr7rrkrf" path="res://sfx.gd" id="1_udc70"]
+[ext_resource type="AudioStream" uid="uid://11hpafs8gspd" path="res://music/Mask_Hooking.mp3" id="2_brpnl"]
+[ext_resource type="AudioStream" uid="uid://1yrc22ffuylq" path="res://music/mixkit-arrow-whoosh-1491.wav" id="3_wbd76"]
+[ext_resource type="AudioStream" uid="uid://dhearfl2vqxne" path="res://music/mouse-click-sound.mp3" id="4_6ifyp"]
+
+[node name="SFX" type="Node2D"]
+script = ExtResource("1_udc70")
+
+[node name="P0" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_brpnl")
+bus = &"SFX"
+
+[node name="P1" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_wbd76")
+bus = &"SFX"
+
+[node name="P2" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_6ifyp")
+bus = &"SFX"

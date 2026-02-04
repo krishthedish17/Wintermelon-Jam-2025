@@ -1,0 +1,161 @@
+[gd_scene load_steps=21 format=3 uid="uid://bj1deq4nprrx2"]
+
+[ext_resource type="Script" uid="uid://bi3nfadef2b06" path="res://Gameplay/Player/player.gd" id="1_t4lfm"]
+[ext_resource type="Texture2D" uid="uid://kdrlfbpaxtp8" path="res://Art/thief-Sheet.png" id="2_t4lfm"]
+[ext_resource type="Texture2D" uid="uid://bytsn4uujmim4" path="res://Art/king mask.png" id="3_bsnc0"]
+[ext_resource type="Texture2D" uid="uid://d12wyh86uu3a2" path="res://Art/entertainer mask.png" id="4_p1coc"]
+[ext_resource type="Texture2D" uid="uid://dp8ecy7p77ayx" path="res://Art/servant mask.png" id="5_vmb5c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0t57j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hkase"]
+atlas = ExtResource("2_t4lfm")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0t57j"]
+atlas = ExtResource("2_t4lfm")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bsnc0"]
+atlas = ExtResource("2_t4lfm")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1coc"]
+atlas = ExtResource("2_t4lfm")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmb5c"]
+atlas = ExtResource("2_t4lfm")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bpqns"]
+atlas = ExtResource("2_t4lfm")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jsif"]
+atlas = ExtResource("2_t4lfm")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bpqns"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hkase")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0t57j")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bsnc0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1coc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vmb5c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bpqns")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7jsif")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t4lfm"]
+size = Vector2(65, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xydi1"]
+atlas = ExtResource("3_bsnc0")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uf51g"]
+atlas = ExtResource("4_p1coc")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gkytm"]
+atlas = ExtResource("5_vmb5c")
+region = Rect2(2, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_upjbn"]
+atlas = ExtResource("5_vmb5c")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y4vtn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xydi1")
+}],
+"loop": true,
+"name": &"authority",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uf51g")
+}],
+"loop": true,
+"name": &"entertainer",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gkytm")
+}],
+"loop": true,
+"name": &"none",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_upjbn")
+}],
+"loop": true,
+"name": &"servant",
+"speed": 5.0
+}]
+
+[node name="Player" type="Node2D" groups=["player"]]
+z_index = 1
+script = ExtResource("1_t4lfm")
+
+[node name="body" type="CharacterBody2D" parent="." groups=["player_body"]]
+
+[node name="hitbox" type="CollisionShape2D" parent="body"]
+shape = SubResource("RectangleShape2D_0t57j")
+
+[node name="sprite" type="AnimatedSprite2D" parent="body"]
+position = Vector2(0, -22)
+scale = Vector2(4.245, 4.245)
+sprite_frames = SubResource("SpriteFrames_bpqns")
+animation = &"walk"
+frame = 4
+frame_progress = 0.753832
+
+[node name="mask_label" type="Label" parent="body"]
+visible = false
+offset_left = -34.0
+offset_top = -55.0
+offset_right = 33.0
+offset_bottom = -32.0
+
+[node name="mask_detector" type="Area2D" parent="body" groups=["player"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="body/mask_detector" groups=["player"]]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_t4lfm")
+
+[node name="mask" type="AnimatedSprite2D" parent="body"]
+position = Vector2(0, -34)
+scale = Vector2(4.245, 4.245)
+sprite_frames = SubResource("SpriteFrames_y4vtn")
+animation = &"none"

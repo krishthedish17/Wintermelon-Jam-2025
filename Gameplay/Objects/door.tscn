@@ -1,0 +1,63 @@
+[gd_scene load_steps=9 format=3 uid="uid://dp864gmkfx3cp"]
+
+[ext_resource type="Script" uid="uid://d03nm31ik435m" path="res://Gameplay/Objects/door.gd" id="1_nl5bq"]
+[ext_resource type="Texture2D" uid="uid://b1u6cbsqr7mcx" path="res://Art/king door.png" id="2_rbbbh"]
+[ext_resource type="Texture2D" uid="uid://bytsn4uujmim4" path="res://Art/king mask.png" id="3_gvsjo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nl5bq"]
+size = Vector2(69, 133)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7stqp"]
+atlas = ExtResource("2_rbbbh")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i31bh"]
+atlas = ExtResource("3_gvsjo")
+region = Rect2(10, 2, 1, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7stqp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7stqp")
+}],
+"loop": true,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i31bh")
+}],
+"loop": false,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i31bh"]
+size = Vector2(123, 135)
+
+[node name="door" type="Node2D"]
+script = ExtResource("1_nl5bq")
+
+[node name="body" type="StaticBody2D" parent="."]
+
+[node name="hitbox" type="CollisionShape2D" parent="body"]
+position = Vector2(1.5, -0.5)
+shape = SubResource("RectangleShape2D_nl5bq")
+
+[node name="sprite" type="AnimatedSprite2D" parent="body"]
+z_index = -1
+scale = Vector2(5.7, 5.7)
+sprite_frames = SubResource("SpriteFrames_7stqp")
+animation = &"closed"
+frame_progress = 0.564237
+
+[node name="mask_detector" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mask_detector"]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_i31bh")
+
+[connection signal="area_entered" from="mask_detector" to="." method="_on_mask_detected"]
+[connection signal="area_exited" from="mask_detector" to="." method="_on_mask_left"]

@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://bao0pqm3e30ih"]
+
+[ext_resource type="FontFile" uid="uid://deq5ulqku1f8i" path="res://fonts/Inter-VariableFont_opsz,wght.ttf" id="1_q43l0"]
+
+[resource]
+font = ExtResource("1_q43l0")
+font_color = Color(0, 0, 0, 1)
